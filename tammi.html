@@ -155,10 +155,10 @@ async function exportExcel(){
   if(!rows.length){alert("Không có dữ liệu để xuất.");return}
   const ws=XLSX.utils.json_to_sheet(rows);ws["!cols"]=[{wch:22},{wch:16},{wch:26},{wch:25},{wch:22},{wch:18},{wch:12},{wch:16},{wch:12}];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Cai dat hien tai");
-  // Tao file XLSX dang Blob voi MIME type chuan, tuong thich Chrome Android.
-  const excelData=XLSX.write(wb,{bookType:"xlsx",type:"array",compression:true});
-  const excelBlob=new Blob([excelData],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-  const fileName="Danh_sach_cai_dat.xlsx";
+  // Tao file Excel cu BIFF8 (.xls) de thu tuong thich tren mobile.
+  const excelData=XLSX.write(wb,{bookType:"biff8",type:"array"});
+  const excelBlob=new Blob([excelData],{type:"application/vnd.ms-excel"});
+  const fileName="Danh_sach_cai_dat.xls";
   if(window.navigator && window.navigator.msSaveOrOpenBlob){
    window.navigator.msSaveOrOpenBlob(excelBlob,fileName);
   }else{
