@@ -34,7 +34,7 @@
 </section><div id="quickLoading" class="quick-loading">Đang tải dữ liệu...</div><div id="status" class="status"></div><section id="list" class="list"></section><div class="pages"><button class="pagebtn" id="prevBtn">‹</button><div class="pageinfo" id="pageInfo">Trang 1/1</div><button class="pagebtn" id="nextBtn">›</button></div><div class="updated" id="updated"></div></main></div>
 <div class="modalbg" id="detailModal"><div class="modal"><div class="modalhead"><div class="modaltitle">Chi tiết cài đặt</div><button class="close" id="closeDetail">×</button></div><div id="detailContent"></div></div></div>
 <script>
-const API_URL="https://script.google.com/macros/s/AKfycbw2kV4EtzESFISbwqqknQv2Cg2Uz7xRykf1c0Tbdu5bVsZctdG5D5K6ItB0MI546F3G/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbz8Qc_XTQU0tCOyAxUqlCLQvUTW7GJzQEhwrzd7u3CjfUq_hoPPMbRvteP42LesnL8c/exec";
 const PAGE_SIZE=20;
 let page=1,totalPages=1,search="",data=[],searchTimer=null,requestController=null,requestId=0;
 const $=id=>document.getElementById(id);
@@ -47,11 +47,10 @@ function displayChuanHoa(x){
  const v=raw.toLocaleLowerCase("vi");
  return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa" || v==="không chính chủ") ? raw : "";
 }
-// Phân loại dịch vụ theo đúng nội dung cột chuanhoa:
-// Hai giá trị chuẩn hóa thuộc SC; mọi giá trị khác thuộc TKM.
+// Phân loại: ba giá trị này thuộc SC; tất cả giá trị còn lại thuộc TKM.
 function serviceGroup(x){
  const v=String(field(x,"chuanhoa","Chuẩn hóa")).trim().toLocaleLowerCase("vi");
- return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa") ? "SC" : "TKM";
+ return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa" || v==="không chính chủ") ? "SC" : "TKM";
 }
 // Chỉ xác định nhóm bằng chuanhoa; trạng thái cài đặt lấy từ cột tương ứng.
 function isScInstalled(x){return serviceGroup(x)==="SC" && installed(field(x,"caisc","Tính cài SC"))}
@@ -147,8 +146,8 @@ async function exportExcel(){
     node:field(x,"node","Node"),
     sc_chuanhoa:displayChuanHoa(x),
     caisc:field(x,"caisc","Tính cài SC"),
-    // Khi xuất Excel, "Không chính chủ" được quy về nhóm dịch vụ SC.
-    nhom_dich_vu:(String(field(x,"chuanhoa","Chuẩn hóa")).trim().toLocaleLowerCase("vi")==="không chính chủ" ? "SC" : serviceGroup(x)),
+    // Chỉ khi xuất Excel: Không chính chủ được ghi nhóm dịch vụ là SC.
+    nhom_dich_vu:serviceGroup(x),
     caitkm:field(x,"caitkm","Tính cài TKM")
    }));
    pages=Math.max(Number(j.totalPages||1),1);if(j.hasNextPage===false)break;p++;
