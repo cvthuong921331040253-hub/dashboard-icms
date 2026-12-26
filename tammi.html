@@ -41,11 +41,11 @@ const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
 function field(x,...keys){for(const k of keys){if(x&&x[k]!==undefined&&x[k]!==null&&String(x[k]).trim()!=="")return x[k]}return ""}
 function installed(v){return String(v??"").trim()==="1"}
-// Chỉ hiển thị Chuẩn hóa khi đúng một trong hai trạng thái hợp lệ.
+// Chỉ hiển thị Chuẩn hóa khi thuộc một trong ba trạng thái hợp lệ.
 function displayChuanHoa(x){
  const raw=String(field(x,"chuanhoa","Chuẩn hóa")).trim();
  const v=raw.toLocaleLowerCase("vi");
- return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa") ? raw : "";
+ return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa" || v==="không chính chủ") ? raw : "";
 }
 // Phân loại dịch vụ theo đúng nội dung cột chuanhoa:
 // Hai giá trị chuẩn hóa thuộc SC; mọi giá trị khác thuộc TKM.
@@ -147,7 +147,8 @@ async function exportExcel(){
     node:field(x,"node","Node"),
     sc_chuanhoa:displayChuanHoa(x),
     caisc:field(x,"caisc","Tính cài SC"),
-    nhom_dich_vu:serviceGroup(x),
+    // Khi xuất Excel, "Không chính chủ" được quy về nhóm dịch vụ SC.
+    nhom_dich_vu:(String(field(x,"chuanhoa","Chuẩn hóa")).trim().toLocaleLowerCase("vi")==="không chính chủ" ? "SC" : serviceGroup(x)),
     caitkm:field(x,"caitkm","Tính cài TKM")
    }));
    pages=Math.max(Number(j.totalPages||1),1);if(j.hasNextPage===false)break;p++;
