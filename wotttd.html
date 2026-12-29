@@ -941,6 +941,46 @@ th:nth-child(11),td:nth-child(11){width:7%}
   }
 }
 </style>
+<style id="export-excel-button-style">
+.toolbar-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex:0 0 auto;
+  min-width:0;
+}
+.export-excel-btn{
+  height:30px;
+  padding:0 13px;
+  border:1px solid var(--red);
+  border-radius:999px;
+  background:#fff;
+  color:var(--red);
+  font-family:inherit;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.export-excel-btn:hover,
+.export-excel-btn:focus-visible{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  outline:none;
+}
+.export-excel-btn:active{transform:translateY(1px)}
+@media(max-width:700px){
+  .toolbar-actions{gap:6px}
+  .export-excel-btn{height:28px;padding:0 9px;font-size:10px}
+}
+@media(max-width:380px){
+  .toolbar-actions{gap:4px}
+  .export-excel-btn{padding:0 7px;font-size:9px}
+}
+</style>
 </head>
 <body>
 
@@ -966,7 +1006,10 @@ th:nth-child(11),td:nth-child(11){width:7%}
   <div class="result-panel">
     <div class="toolbar">
       <div id="resultInfo" class="info">Đang tải dữ liệu...</div>
-      <div id="apiState" class="loading">Kết nối API...</div>
+      <div class="toolbar-actions">
+        <div id="apiState" class="loading">Kết nối API...</div>
+        <button type="button" id="exportExcelBtn" class="export-excel-btn" title="Tải dữ liệu đang hiển thị ra Excel">↓ TẢI EXCEL</button>
+      </div>
     </div>
     <div id="resultArea">
       <div class="empty">Đang tải dữ liệu...</div>
@@ -1021,6 +1064,7 @@ window.addEventListener("load", loadData);
 $("searchInput").addEventListener("input", renderData);
 $("statusFilter").addEventListener("change", renderData);
 $("clearBtn").addEventListener("click", clearAllFilters);
+$("exportExcelBtn").addEventListener("click", exportExcel);
 $("sendBtn").addEventListener("click", askBot);
 $("question").addEventListener("keydown", e => {
   if(e.key === "Enter") askBot();
@@ -1499,6 +1543,75 @@ function clearAllFilters(){
   columnFilters = {};
   closeFilterMenu();
   renderData();
+}
+
+
+/* ===== XUẤT EXCEL THEO DỮ LIỆU ĐANG LỌC ===== */
+function exportExcel(){
+  if(!filteredData.length){
+    alert("Không có dữ liệu để xuất Excel.");
+    return;
+  }
+
+  const headers = DISPLAY_COLUMNS;
+  const safeCell = value => {
+    let text = String(value ?? "");
+    // Ngăn Excel tự hiểu nội dung người dùng nhập là công thức.
+    if(/^[\s]*[=+@]/.test(text)) text = "'" + text;
+    return escapeHtml(text);
+  };
+
+  const headerHtml = headers
+    .map(col => '<th>' + safeCell(col) + '</th>')
+    .join("");
+
+  const textColumns = new Set(["Thời gian còn lại", "TG BC"]);
+  const rowsHtml = filteredData.map(row =>
+    '<tr>' + headers.map(col => {
+      // Hai cột này luôn xuất dưới dạng chuỗi, không để Excel tự đổi sang ngày/giờ/số.
+      const textClass = textColumns.has(col) ? ' class="text-cell"' : '';
+      return '<td' + textClass + '>' + safeCell(row[col]) + '</td>';
+    }).join("") + '</tr>'
+  ).join("");
+
+  const now = new Date();
+  const stamp = [
+    now.getFullYear(),
+    String(now.getMonth()+1).padStart(2,"0"),
+    String(now.getDate()).padStart(2,"0"),
+    "_",
+    String(now.getHours()).padStart(2,"0"),
+    String(now.getMinutes()).padStart(2,"0")
+  ].join("");
+
+  const excelHtml =
+    '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+    'xmlns:x="urn:schemas-microsoft-com:office:excel" ' +
+    'xmlns="http://www.w3.org/TR/REC-html40">' +
+    '<head><meta charset="UTF-8">' +
+    '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">' +
+    '<style>' +
+    'table{border-collapse:collapse;font-family:Arial;font-size:10pt}' +
+    'th{background:#111;color:#fff;font-weight:bold;border:1px solid #999;padding:6px;text-align:center;vertical-align:middle}' +
+    'td{border:1px solid #ccc;padding:5px;text-align:center;vertical-align:middle}' +
+    'td.text-cell{mso-number-format:"\\@";}' +
+    '</style></head><body>' +
+    '<table><thead><tr>' + headerHtml + '</tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>' +
+    '</body></html>';
+
+  // BOM giúp Excel nhận diện đúng tiếng Việt.
+  const blob = new Blob(["\\ufeff", excelHtml], {
+    type:"application/vnd.ms-excel;charset=utf-8;"
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "WO_TT_" + stamp + ".xls";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function setApiState(text,loading){
