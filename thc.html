@@ -184,8 +184,11 @@ body,.month-table,.month-table th,.month-table td{font-family:"Segoe UI",Arial,s
 .detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;background:#e30613;color:#fff}
 .detail-head h3{margin:0;font-size:17px}
 .detail-close{height:34px;min-width:36px;padding:0 10px;border:0;border-radius:7px;background:#fff;color:#222;font-size:20px}
-.detail-meta{padding:9px 16px;color:#555;font-size:12px;border-bottom:1px solid #e5e5e5}
-.detail-content{padding:12px 15px;overflow:auto}
+.detail-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.detail-capture-btn{height:34px;padding:0 12px;border:1px solid rgba(255,255,255,.75);border-radius:6px;background:#fff;color:#e30613;font-size:12px;font-weight:700;cursor:pointer}
+.detail-capture-btn:disabled{opacity:.65;cursor:wait}
+.detail-meta{flex:0 0 auto;padding:5px 12px;color:#555;font-size:11px;line-height:16px;border-bottom:1px solid #e5e5e5;margin:0;min-height:0}
+.detail-content{padding:0 8px 8px;overflow:auto;min-height:0;scrollbar-gutter:stable}
 .detail-table{width:100%;border-collapse:collapse;white-space:nowrap}
 .detail-table th,.detail-table td{border:1px solid #e0e2e5;padding:7px 9px;text-align:left;font-size:12px}
 .detail-table th{position:sticky;top:0;background:#f2f3f5;font-weight:750}
@@ -251,7 +254,10 @@ body,.month-table,.month-table th,.month-table td{font-family:"Segoe UI",Arial,s
   .month-table{min-width:760px}
   .month-table th,.month-table td{font-size:10px;padding:5px 4px}
   .detail-dialog{max-height:96vh}
-  .detail-content{padding:8px}
+  /* Popup: bỏ khoảng trắng phía trên bảng để tiêu đề cột dính sát mép vùng cuộn */
+  .detail-content{padding:0 8px 8px!important;margin:0!important;overscroll-behavior:contain}
+  .detail-table{border-collapse:separate;border-spacing:0}
+  .detail-table thead th{position:sticky;top:0;z-index:4;background:#f3f3f3!important;background-clip:padding-box;box-shadow:0 1px 0 #d8d8d8}
 }
 
 
@@ -304,6 +310,304 @@ body,.month-table,.month-table th,.month-table td{font-family:"Segoe UI",Arial,s
   /* Nút chụp vẫn ẩn trên mobile */
   #btnScreenshot{display:none!important}
 }
+
+/* ===== DANH SÁCH NHÂN VIÊN TỒN NHIỀU ===== */
+.employee-backlog-panel{margin:0 0 10px;background:#fff;border:1px solid #e4e6e9;}
+.employee-backlog-heading{padding:9px 12px;background:#252a32;color:#fff;font-size:13px;font-weight:800;letter-spacing:.2px}
+.employee-backlog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:9px}
+.employee-backlog-box{min-width:0;border:1px solid #e5e7eb}
+.employee-backlog-subtitle{padding:7px 9px;background:#f2f4f7;color:#303640;font-size:12px;font-weight:800}
+.employee-backlog-table-wrap{width:100%;overflow-x:auto}
+.employee-backlog-table{width:100%;border-collapse:collapse;table-layout:auto}
+.employee-backlog-table th,.employee-backlog-table td{border:1px solid #e2e5e9;padding:6px 8px;font-size:12px;text-align:center}
+.employee-backlog-table th{background:#f8e8e9;color:#9f1019;font-weight:800}
+.employee-backlog-table td:nth-child(2){text-align:left;font-weight:650}
+.employee-backlog-table td:last-child{font-weight:850;color:#c51624}
+.employee-backlog-table tbody tr:nth-child(even){background:#fafbfc}
+.employee-backlog-table .empty{padding:14px;color:#777}
+@media(max-width:600px){
+ .employee-backlog-panel{margin:0 7px 9px;border-radius:7px;overflow:hidden}
+ .employee-backlog-heading{padding:8px 9px;font-size:11px}
+ .employee-backlog-grid{grid-template-columns:1fr;gap:7px;padding:7px}
+ .employee-backlog-subtitle{font-size:11px;padding:6px 8px}
+ .employee-backlog-table th,.employee-backlog-table td{font-size:10px;padding:5px 4px}
+ .employee-backlog-table th:first-child,.employee-backlog-table td:first-child{width:30px}
+ .employee-backlog-table th:last-child,.employee-backlog-table td:last-child{width:58px}
+}
+
+
+
+/* ===== VIETTEL MODERN THEME – V41 ===== */
+:root{
+  --red:#e60012;--red-dark:#bd0010;--ink:#20242b;--muted:#68717d;
+  --line:#e6e8ec;--surface:#fff;--canvas:#f4f5f7;
+  --red-soft:#fff0f1;--shadow:0 2px 10px rgba(25,32,45,.055);
+}
+html,body{background:var(--canvas);color:var(--ink)}
+.container{background:var(--canvas)}
+.topbar{
+  background:linear-gradient(90deg,#fff 0%,#fff 78%,#fff8f8 100%);
+  border-bottom:1px solid #e9dadd;box-shadow:0 3px 12px rgba(35,25,28,.06);
+  padding:11px 16px;min-height:68px;position:relative;
+}
+.topbar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
+h2{color:#20242b;font-size:23px;font-weight:800;letter-spacing:-.65px}
+.title-line{min-width:0}
+.status{color:#68717d;background:transparent;font-size:11px}
+.controls select{
+  background:#fff;border:1px solid #dfe2e7;border-radius:9px;color:#303640;
+  box-shadow:0 1px 2px rgba(20,25,35,.025);outline:none;
+}
+.controls select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(230,0,18,.10)}
+button{border-radius:9px;transition:background .15s,border-color .15s,box-shadow .15s}
+button.active,.btn-refresh,#btnScreenshot{background:var(--red);border-color:var(--red);color:#fff}
+button.active:hover,.btn-refresh:hover,#btnScreenshot:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.error{border-color:#f1c5ca;background:#fff4f5;color:#a3131b;border-radius:9px}
+.summary-cards{gap:10px;padding:0 10px 12px}
+.card{
+  height:82px;border:1px solid #e7e9ed;border-radius:12px;background:#fff;
+  box-shadow:var(--shadow);padding:12px 14px 9px 16px;
+}
+.card:before{width:4px;background:#c8cdd4}
+.card.blue:before,.card.red:before{background:var(--red)}
+.card.green:before{background:#24956b}
+.card.orange:before{background:#d69a32}
+.card-title{color:#69727e;font-size:12px;font-weight:650}
+.card-value{color:#20242b;font-size:clamp(18px,1.7vw,26px);font-weight:800}
+.card.blue .card-value,.card.red .card-value{color:var(--red)}
+.card.green .card-value{color:#16845b}
+.card.orange .card-value{color:#a86d12}
+.employee-backlog-panel{
+  margin:0 10px 12px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;box-shadow:var(--shadow);overflow:hidden;
+}
+.employee-backlog-heading{
+  padding:10px 13px;background:#fff;color:#252a32;border-bottom:1px solid #eceef1;
+  border-left:4px solid var(--red);font-size:13px;letter-spacing:.35px;
+}
+.employee-backlog-box{border:1px solid #e9ebef;border-radius:8px;overflow:hidden}
+.employee-backlog-subtitle{background:#f6f7f9;color:#343a44;border-bottom:1px solid #e8eaee}
+.employee-backlog-table th{background:#fff1f2;color:#a90010;border-color:#f0dadd}
+.employee-backlog-table td,.employee-backlog-table th{border-color:#eaecf0}
+.employee-backlog-table tbody tr:nth-child(even){background:#f8f9fb}
+.employee-backlog-table td:last-child{color:var(--red)}
+.dual-panels{gap:12px;padding:0 10px 12px}
+.month-panel{
+  background:#fff;border:1px solid #e5e7eb;border-radius:12px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.month-panel .table-heading{
+  min-height:42px;height:auto;padding:7px 12px;background:var(--red);
+  color:#fff;font-size:13px;font-weight:800;letter-spacing:.15px;
+}
+.month-table{background:#fff}
+.month-table th,.month-table td{border-color:#e7e9ed}
+.month-table thead th{background:#fff0f1;color:#9e0010;font-weight:800;border-bottom:1px solid #edcdd1}
+.month-table thead .team-header{background:#d90012;color:#fff}
+.month-table tbody td{background:#fff;color:#242830}
+.month-table .employee-row:nth-child(even) td{background:#f8f9fb}
+.month-table .employee-row:hover td{background:#fff4f5}
+.month-table .team-total td,.month-table tbody tr.grand-total td{
+  background:#f1f2f5!important;color:#252a32!important;border-top:2px solid #d9dde3;font-weight:800;
+}
+.month-table tbody tr.grand-total td.overdue,.month-table tbody tr.grand-total td.waiting-employee{color:#b00012!important}
+.month-table tbody td.overdue,.month-table tbody td.remain-alert,.month-table tbody td.within-alert{color:#c00012!important}
+.month-table tbody td.rate-good{background:#e7f4ec!important;color:#08733f!important}
+.month-table tbody td.rate-medium{background:#fff5d9!important;color:#805500!important}
+.month-table tbody td.rate-low{background:#ffe8e9!important;color:#b00012!important}
+.month-table tbody td.waiting-close{color:#08733f!important}
+.month-table tbody td.waiting-employee{color:#b00012!important}
+.month-table td.click-detail{ text-decoration-color:#b7a0a3;text-underline-offset:3px }
+.month-table td.click-detail:hover{background:#fff0f1!important;color:#a90010!important}
+.detail-dialog{border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 20px 60px rgba(20,24,32,.24)}
+.detail-head{background:var(--red)}
+.detail-meta{background:#fafbfc;color:#606975}
+.detail-table th{background:#fff0f1;color:#a90010;border-color:#eadde0}
+.detail-table td,.detail-table th{border-color:#e7e9ed}
+.capture-toast{background:#252a32;border:1px solid rgba(255,255,255,.08)}
+@media(max-width:900px){
+  .summary-cards{padding-left:8px;padding-right:8px}
+  .dual-panels{padding-left:8px;padding-right:8px}
+}
+@media(max-width:600px){
+  .topbar{background:#fff;border-bottom:1px solid #e8dadd;box-shadow:0 3px 12px rgba(25,30,40,.10)}
+  .topbar:before{width:3px}
+  h2,.title-line h2{color:#20242b;font-weight:850}
+  .title-line .status{color:#69727e}
+  .controls select{background:#f8f9fb;border-color:#e1e4e8;border-radius:8px}
+  .summary-cards{padding-left:7px;padding-right:7px}
+  .card{border-radius:9px;box-shadow:0 1px 5px rgba(25,32,45,.05)}
+  .employee-backlog-panel{margin-left:7px;margin-right:7px;border-radius:9px}
+  .dual-panels{padding-left:7px;padding-right:7px}
+  .month-panel{border-radius:9px}
+  .month-panel .table-heading{background:var(--red);color:#fff}
+  .month-table thead .team-header{background:#c90011!important}
+  .month-table thead th:first-child{background:#c90011!important}
+  .month-table tbody td:first-child{background:#fff!important}
+  .month-table tbody tr:nth-child(even) td:first-child{background:#f8f9fb!important}
+  .month-table tbody tr.team-total td:first-child,.month-table tbody tr.grand-total td:first-child{background:#f1f2f5!important}
+}
+
+
+
+/* ===== GIAO DIỆN THEO PHONG CÁCH VIETTEL CONTRACT ===== */
+:root{
+  --red:#ed003b;--red-dark:#c90032;--ink:#333;--muted:#777;--line:#ddd;
+}
+html,body{
+  font-family:Arial,Helvetica,sans-serif!important;
+  background:#f4f4f4;color:#333;
+  font-size:12px;
+}
+.topbar{
+  min-height:56px;padding:8px 14px;background:#fff;
+  border-bottom:1px solid #ddd;box-shadow:0 1px 3px rgba(0,0,0,.08);
+}
+h2{font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;letter-spacing:0;color:#333}
+button,select,input{
+  font-family:Arial,Helvetica,sans-serif!important;
+  border-radius:3px!important;box-shadow:none;
+}
+button,select{height:36px;font-size:12px;font-weight:600}
+button.active,.btn-refresh,#btnScreenshot{
+  background:#ed003b;border-color:#ed003b;color:#fff;
+}
+.status{background:#f4f4f4;color:#666;font-family:Arial,Helvetica,sans-serif;font-size:11px}
+.summary-cards{gap:8px}
+.card{
+  border:1px solid #ddd;border-radius:3px;background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.035);padding:10px 12px;
+}
+.card:before{width:3px}
+.card-title{font-size:11px;color:#666;font-weight:600}
+.card-value{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:0}
+.dual-panels{gap:10px}
+.month-panel{
+  border:1px solid #ddd;border-radius:2px;background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.month-panel .table-heading{
+  height:38px;background:#fff;color:#333;border-bottom:1px solid #ddd;
+  border-left:3px solid #ed003b;font-size:13px;font-weight:700;
+  letter-spacing:0;padding:0 10px;
+}
+.month-table{border-collapse:collapse;background:#fff}
+.month-table th,.month-table td{
+  border:1px solid #ddd;padding:7px 6px;
+  font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.25;
+}
+.month-table thead th{
+  height:42px;background:#f5f5f5!important;color:#333!important;
+  font-size:11px;font-weight:700;
+}
+.month-table thead .team-header{
+  background:#f5f5f5!important;color:#333!important;
+  border-bottom:2px solid #ed003b;
+}
+.month-table tbody td{height:30px;font-size:11px}
+.month-table .employee-row:nth-child(even) td{background:#f7f7f7}
+.month-table .employee-row:hover td{background:#fff1f4}
+.month-table .team-total td,.month-table tbody tr.grand-total td{
+  background:#f1f1f1!important;color:#333!important;font-weight:700;
+  border-top:2px solid #ccc;
+}
+.month-table tbody tr.team-total td.overdue,
+.month-table tbody tr.grand-total td.overdue{color:#b00020!important}
+.month-table tbody td.overdue,.month-table tbody td.waiting-employee{color:#b00020!important}
+.month-table tbody td.waiting-close{color:#08733f!important}
+.detail-dialog{border-radius:4px}
+.detail-head{background:#ed003b}
+.detail-head h3{font-family:Arial,Helvetica,sans-serif;font-size:15px}
+.detail-table th,.detail-table td{font-family:Arial,Helvetica,sans-serif;font-size:11px;border-color:#ddd}
+.detail-table th{background:#f3f3f3;color:#333}
+@media(max-width:600px){
+  .topbar{padding:8px;border-bottom:1px solid #ddd}
+  h2{font-size:16px}
+  .card{border-radius:3px;padding:8px 7px 6px 10px}
+  .table-heading{font-size:11px!important}
+  .month-table th,.month-table td{font-size:10px;padding:5px 4px}
+}
+
+
+/* MOBILE: đồng bộ cỡ chữ bảng tháng với bảng Top 10 */
+@media (max-width:600px){
+  .month-table th,
+  .month-table td,
+  .month-table tbody td{
+    font-size:10px!important;
+    line-height:1.25;
+  }
+  .month-table th,
+  .month-table td{
+    padding:5px 4px;
+  }
+}
+
+/* MOBILE: cố định tiêu đề bảng tháng, chỉ hiển thị khoảng 15 dòng dữ liệu */
+@media (max-width:600px){
+  .month-panel .table-wrap{
+    max-height:490px!important;
+    overflow-x:auto!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    position:relative;
+  }
+  .month-panel .month-table thead th{
+    position:sticky!important;
+    top:0;
+    z-index:5;
+  }
+}
+
+/* MOBILE: cố định cột Tổ khi cuộn ngang bảng tháng */
+@media (max-width:600px){
+  .month-panel .month-table th.team-header,
+  .month-panel .month-table tbody td:first-child{
+    position:sticky!important;
+    left:0;
+    z-index:6;
+    background:#fff!important;
+    box-shadow:2px 0 3px rgba(25,32,45,.10);
+  }
+  .month-panel .month-table thead th.team-header{
+    z-index:9;
+    background:#b9000b!important;
+    color:#fff!important;
+  }
+  .month-panel .month-table tbody tr:nth-child(even) td:first-child{
+    background:#f8f9fb!important;
+  }
+  .month-panel .month-table tbody tr.team-total td:first-child{
+    background:#eaf0fa!important;
+  }
+}
+
+/* MOBILE: ẩn nút chụp ảnh bên trong popup */
+@media (max-width:600px){
+  .detail-capture-btn,
+  .popup-capture-btn,
+  #detailCaptureBtn{
+    display:none!important;
+  }
+}
+
+/* ===== CỐ ĐỊNH TIÊU ĐỀ VÀ BỘ LỌC TRÊN MỌI THIẾT BỊ ===== */
+.topbar{
+  position:sticky!important;
+  top:0!important;
+  z-index:10000!important;
+  background:#fff!important;
+  isolation:isolate;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+}
+@media(max-width:600px){
+  .topbar{
+    position:sticky!important;
+    top:0!important;
+    z-index:10000!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -332,6 +636,19 @@ body,.month-table,.month-table th,.month-table td{font-family:"Segoe UI",Arial,s
     <div class="card orange"><div class="card-title">Tỉ lệ hoàn thành<br><span>N-1 / Hiện tại</span></div><div class="card-value" id="sumRate">0% / 0%</div></div>
     <div class="card"><div class="card-title">Tiền phạt<br><span>N-1 / Hiện tại</span></div><div class="card-value" id="sumPenalty">0 / 0</div></div>
   </div>
+  <section class="employee-backlog-panel">
+    <div class="employee-backlog-heading">NHÂN VIÊN TỒN NHIỀU</div>
+    <div class="employee-backlog-grid">
+      <div class="employee-backlog-box">
+        <div class="employee-backlog-subtitle" id="employeeCurrentTitle">Tháng hiện tại</div>
+        <div class="employee-backlog-table-wrap"><table class="employee-backlog-table"><thead><tr><th>STT</th><th>Nhân viên</th><th>Tổ</th><th>Tồn WO</th></tr></thead><tbody id="employeeCurrentBody"><tr><td colspan="4">Đang tải...</td></tr></tbody></table></div>
+      </div>
+      <div class="employee-backlog-box">
+        <div class="employee-backlog-subtitle" id="employeePreviousTitle">Tháng N-1</div>
+        <div class="employee-backlog-table-wrap"><table class="employee-backlog-table"><thead><tr><th>STT</th><th>Nhân viên</th><th>Tổ</th><th>Tồn WO</th></tr></thead><tbody id="employeePreviousBody"><tr><td colspan="4">Đang tải...</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
   <div class="dual-panels">
     <section class="month-panel current-panel">
       <div class="table-heading"><span id="currentTableTitle">BD THC - Tháng hiện tại</span><button class="month-capture-btn" onclick="captureMonthReport('current')">📋 Chụp tháng này</button></div>
@@ -375,7 +692,10 @@ body,.month-table,.month-table th,.month-table td{font-family:"Segoe UI",Arial,s
   <div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="waitingEmployeeTitle" onclick="event.stopPropagation()">
     <div class="detail-head">
       <h3 id="waitingEmployeeTitle">CHI TIẾT WO CHƯA GIAO NHÂN VIÊN</h3>
-      <button class="detail-close" onclick="closeWaitingEmployeeModal()" aria-label="Đóng">×</button>
+      <div class="detail-head-actions">
+        <button class="detail-capture-btn" id="detailCaptureBtn" onclick="captureDetailPopup()">📷 Chụp ảnh</button>
+        <button class="detail-close" onclick="closeWaitingEmployeeModal()" aria-label="Đóng">×</button>
+      </div>
     </div>
     <div class="detail-meta" id="waitingEmployeeMeta"></div>
     <div class="detail-content" id="waitingEmployeeContent"></div>
@@ -663,6 +983,7 @@ function openMetricDetail(periodKey,team,metric){
     table+='</tbody></table>';
     content.innerHTML=table;
   }
+  content.scrollTop=0;
   document.getElementById('waitingEmployeeModal').classList.add('show');
 }
 
@@ -688,12 +1009,76 @@ function openWaitingEmployeeModal(periodKey){
     table+='</tbody></table>';
     content.innerHTML=table;
   }
+  content.scrollTop=0;
   document.getElementById('waitingEmployeeModal').classList.add('show');
 }
 
 function closeWaitingEmployeeModal(event){
   if(event && event.target!==document.getElementById('waitingEmployeeModal'))return;
   document.getElementById('waitingEmployeeModal').classList.remove('show');
+}
+
+async function captureDetailPopup(){
+  const modal=document.getElementById('waitingEmployeeModal');
+  const dialog=modal.querySelector('.detail-dialog');
+  const button=document.getElementById('detailCaptureBtn');
+  const oldText=button.textContent;
+  const title=(document.getElementById('waitingEmployeeTitle').textContent||'ChiTiet_WO')
+    .replace(/[\\/:*?"<>|]+/g,'_').replace(/\\s+/g,'_').slice(0,100);
+  button.disabled=true;button.textContent='Đang chụp...';
+  let captureHost=null;
+  try{
+    // Ép khung ảnh theo đúng chiều rộng thực tế của bảng trong popup,
+    // không lấy chiều rộng dialog (dialog có thể rộng hơn bảng).
+    // Giữ nguyên tỷ lệ cột; chỉ mở chiều cao để chụp đủ toàn bộ các dòng.
+    const sourceTable=dialog.querySelector('.detail-table');
+    const measuredTableWidth=sourceTable
+      ? Math.ceil(sourceTable.getBoundingClientRect().width)
+      : Math.ceil(dialog.getBoundingClientRect().width);
+    const tableWidth=Math.max(measuredTableWidth,320);
+    const clone=dialog.cloneNode(true);
+    const cloneContent=clone.querySelector('.detail-content');
+    const cloneTable=clone.querySelector('.detail-table');
+    clone.style.cssText+=`;position:static;display:flex;flex-direction:column;width:${tableWidth}px;min-width:${tableWidth}px;max-width:${tableWidth}px;height:auto;max-height:none;overflow:visible;border-radius:0;box-shadow:none;margin:0;background:#fff;`;
+    cloneContent.style.cssText+=`;display:block;flex:0 0 auto;box-sizing:border-box;width:${tableWidth}px;min-width:${tableWidth}px;max-width:${tableWidth}px;height:auto;max-height:none;overflow:visible;padding:0 8px 8px;scrollbar-gutter:auto;`;
+    if(cloneTable){
+      cloneTable.style.width='100%';
+      cloneTable.style.minWidth='0';
+      cloneTable.style.maxWidth='100%';
+      cloneTable.style.tableLayout='auto';
+    }
+    clone.querySelectorAll('.detail-capture-btn,.detail-close').forEach(el=>el.remove());
+    captureHost=document.createElement('div');
+    captureHost.style.cssText=`position:fixed;left:-100000px;top:0;width:${tableWidth}px;min-width:${tableWidth}px;max-width:${tableWidth}px;background:#fff;z-index:-1;overflow:visible;`;
+    captureHost.appendChild(clone);
+    document.body.appendChild(captureHost);
+    const canvas=await makeCapture(clone);
+    await canvasToClipboardOrDownload(canvas,`BD_THC_${title}.png`);
+  }catch(err){
+    console.error('Chụp ảnh popup không thành công:',err);
+    alert('Không thể chụp ảnh popup. Vui lòng thử lại.');
+  }finally{
+    if(captureHost)captureHost.remove();
+    button.disabled=false;button.textContent=oldText;
+  }
+}
+
+function renderEmployeeBacklog(month,year,bodyId,titleId){
+  const selectedTeam=document.getElementById('filterTeam').value;
+  const employees={};
+  rawData.forEach(item=>{
+    if(!belongsToPeriod(item.Thang,month,year))return;
+    if(normalize(item.TrangThaiWO)==='dong')return;
+    const team=String(item.To||'Chưa xác định').trim();
+    if(selectedTeam&&team!==selectedTeam)return;
+    const employee=String(item.NhanVien||item.HoTenNV||item['Họ tên nhân viên']||'Chưa giao nhân viên').trim()||'Chưa giao nhân viên';
+    const key=employee+'\u0000'+team;
+    if(!employees[key])employees[key]={employee,team,count:0};
+    employees[key].count++;
+  });
+  const rows=Object.values(employees).sort((a,b)=>b.count-a.count||a.employee.localeCompare(b.employee,'vi',{numeric:true})).slice(0,10);
+  document.getElementById(titleId).textContent='Top '+rows.length+' - Tháng '+month+'/'+year;
+  document.getElementById(bodyId).innerHTML=rows.length?rows.map((row,index)=>`<tr><td>${index+1}</td><td>${escapeHTML(row.employee)}</td><td>${escapeHTML(row.team)}</td><td>${formatNumber(row.count)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Không có dữ liệu tồn</td></tr>';
 }
 
 function renderTable(){
@@ -715,6 +1100,8 @@ function renderTable(){
 
   document.getElementById('currentTableBody').innerHTML=renderMonthRows(current,'current');
   document.getElementById('previousTableBody').innerHTML=renderMonthRows(previous,'previous');
+  renderEmployeeBacklog(currentMonth,currentYear,'employeeCurrentBody','employeeCurrentTitle');
+  renderEmployeeBacklog(previousMonth,previousYear,'employeePreviousBody','employeePreviousTitle');
 
   const count=Math.max(
     Object.keys(current.teams).length,
@@ -756,7 +1143,9 @@ async function makeCapture(target){
       doc.querySelectorAll('.table-wrap').forEach(wrap=>{
         wrap.style.maxHeight='none';wrap.style.overflow='visible';
       });
-      doc.querySelectorAll('.month-capture-btn').forEach(button=>button.style.display='none');
+      doc.querySelectorAll('.month-capture-btn,.detail-capture-btn,.detail-close').forEach(button=>button.style.display='none');
+      doc.querySelectorAll('.detail-dialog').forEach(dialog=>{dialog.style.maxHeight='none';dialog.style.height='auto';});
+      doc.querySelectorAll('.detail-content').forEach(content=>{content.style.overflow='visible';content.style.maxHeight='none';});
       // Bỏ gạch chân và kiểu con trỏ chỉ dùng để báo hiệu ô có thể nhấn xem chi tiết.
       doc.querySelectorAll('.click-detail,.waiting-employee-merged').forEach(cell=>{
         cell.style.textDecoration='none';
@@ -767,31 +1156,167 @@ async function makeCapture(target){
   });
 }
 
+function fitCaptureTables(root){
+  let widest=0;
+  root.querySelectorAll('table').forEach(table=>{
+    const headers=[...table.querySelectorAll('thead th')];
+    if(!headers.length)return;
+    // Lấy độ rộng theo nội dung tiêu đề, có giới hạn để ảnh báo cáo gọn và cân đối.
+    const widths=headers.map((th,index)=>{
+      const label=(th.innerText||th.textContent||'').replace(/\s+/g,' ').trim();
+      let width=Math.max(64,Math.min(190, label.length*7+26));
+      if(table.classList.contains('month-table')) width=index===0?132:Math.max(70,Math.min(118,label.length*6+24));
+      if(table.classList.contains('detail-table')) width=Math.max(86,Math.min(190,label.length*7+30));
+      if(table.classList.contains('employee-backlog-table')) width=Math.max(76,Math.min(180,label.length*7+28));
+      return width;
+    });
+    const total=widths.reduce((a,b)=>a+b,0);
+    table.style.cssText+=';width:'+total+'px;min-width:'+total+'px;max-width:none;table-layout:fixed;border-collapse:collapse;';
+    let colgroup=table.querySelector('colgroup');
+    if(!colgroup){colgroup=document.createElement('colgroup');table.insertBefore(colgroup,table.firstChild);}
+    colgroup.innerHTML=widths.map(w=>'<col style="width:'+w+'px">').join('');
+    table.querySelectorAll('th,td').forEach(cell=>{
+      cell.style.whiteSpace='normal';cell.style.overflowWrap='anywhere';cell.style.wordBreak='normal';
+      cell.style.verticalAlign='middle';
+    });
+    widest=Math.max(widest,total);
+  });
+
+  // Đồng bộ chiều rộng bảng Top 10 với bảng tồn tháng để hai bảng thẳng hàng.
+  const monthTable=root.querySelector('.month-table');
+  const employeeTables=[...root.querySelectorAll('.employee-backlog-table')];
+  if(monthTable && employeeTables.length){
+    const monthWidth=monthTable.getBoundingClientRect().width || parseFloat(monthTable.style.width) || 0;
+    employeeTables.forEach(table=>{
+      const headers=[...table.querySelectorAll('thead th')];
+      if(!headers.length || !monthWidth)return;
+      const ratios=[0.09,0.43,0.30,0.18];
+      const widths=headers.map((_,i)=>Math.round(monthWidth*(ratios[i] || 0.18)));
+      widths[widths.length-1]+=Math.round(monthWidth)-widths.reduce((a,b)=>a+b,0);
+      table.style.cssText+=';width:'+Math.round(monthWidth)+'px;min-width:'+Math.round(monthWidth)+'px;max-width:none;table-layout:fixed;border-collapse:collapse;';
+      let colgroup=table.querySelector('colgroup');
+      if(!colgroup){colgroup=document.createElement('colgroup');table.insertBefore(colgroup,table.firstChild);}
+      colgroup.innerHTML=widths.map(w=>'<col style="width:'+w+'px">').join('');
+      table.querySelectorAll('th,td').forEach(cell=>{
+        cell.style.whiteSpace='normal';cell.style.overflowWrap='anywhere';cell.style.verticalAlign='middle';
+      });
+    });
+  }
+  return widest;
+}
+
+function prepareReportClone(source, clone, minWidth=0){
+  clone.querySelectorAll('.table-wrap,.employee-backlog-table-wrap').forEach(wrap=>{
+    wrap.style.cssText += ';display:block;width:100%;min-width:0;max-width:none;height:auto;max-height:none;overflow:visible;';
+  });
+
+  const fittedWidth=fitCaptureTables(clone);
+  const monthWidths=[...clone.querySelectorAll('.month-table')].map(table=>
+    Math.ceil(table.getBoundingClientRect().width || parseFloat(table.style.width) || 0)
+  );
+  const employeeWidths=[...clone.querySelectorAll('.employee-backlog-table')].map(table=>
+    Math.ceil(table.getBoundingClientRect().width || parseFloat(table.style.width) || 0)
+  );
+  const panelWidth=Math.max(760,...monthWidths,...employeeWidths);
+  const gap=10;
+
+  // Chỉ bố cục hai cột khi chụp toàn báo cáo. Khi chụp riêng một tháng,
+  // giữ đúng chiều rộng của bảng tháng, không nhân đôi khung chụp.
+  const hasTwoMonthPanels=!!clone.querySelector('.dual-panels');
+  const hasTwoEmployeePanels=!!clone.querySelector('.employee-backlog-grid');
+  const isFullTwoColumnCapture=hasTwoMonthPanels || hasTwoEmployeePanels;
+  const contentWidth=isFullTwoColumnCapture ? panelWidth*2+gap : Math.max(panelWidth,fittedWidth,minWidth);
+
+  if(hasTwoMonthPanels){
+    clone.querySelectorAll('.dual-panels').forEach(grid=>{
+      grid.style.cssText += `;display:grid;grid-template-columns:${panelWidth}px ${panelWidth}px;width:${contentWidth}px;min-width:${contentWidth}px;max-width:none;gap:${gap}px;align-items:start;`;
+    });
+  }
+  if(hasTwoEmployeePanels){
+    clone.querySelectorAll('.employee-backlog-grid').forEach(grid=>{
+      grid.style.cssText += `;display:grid;grid-template-columns:${panelWidth}px ${panelWidth}px;width:${contentWidth}px;min-width:${contentWidth}px;max-width:none;gap:${gap}px;`;
+    });
+  }
+
+  clone.querySelectorAll('.month-panel,.employee-backlog-box').forEach(box=>{
+    box.style.cssText += `;display:block;width:${panelWidth}px;min-width:${panelWidth}px;max-width:none;overflow:visible;`;
+  });
+
+  clone.style.cssText += `;display:block;position:static;box-sizing:border-box;width:${contentWidth}px;min-width:${contentWidth}px;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;background:#fff;`;
+  clone.querySelectorAll('.month-capture-btn,.detail-capture-btn,.detail-close,#btnScreenshot').forEach(el=>el.remove());
+  return Math.ceil(contentWidth);
+}
+
 async function captureReport(){
   const button=document.getElementById('btnScreenshot');
   const target=document.getElementById('reportCapture');
   const oldText=button.textContent;
+  let captureHost=null;
   button.disabled=true;button.textContent='Đang chụp...';
   try{
-    const canvas=await makeCapture(target);
+    // Chụp bản sao đã mở toàn bộ vùng cuộn, lấy chiều rộng theo bảng thực tế.
+    const clone=target.cloneNode(true);
+    const width=prepareReportClone(target,clone);
+    captureHost=document.createElement('div');
+    captureHost.style.cssText=`position:fixed;left:-100000px;top:0;width:${width}px;background:#fff;overflow:visible;z-index:-1;`;
+    captureHost.appendChild(clone);
+    document.body.appendChild(captureHost);
+    const canvas=await makeCapture(clone);
     await canvasToClipboardOrDownload(canvas,`BD_THC_LogTime_TongHop_${currentMonth}_${currentYear}.png`);
-  }catch(err){console.error('Chụp ảnh báo cáo không thành công:',err);}
-  finally{button.disabled=false;button.textContent=oldText;}
+  }catch(err){console.error('Chụp ảnh báo cáo không thành công:',err);alert('Không thể chụp ảnh báo cáo tổng. Vui lòng thử lại.');}
+  finally{if(captureHost)captureHost.remove();button.disabled=false;button.textContent=oldText;}
 }
 
 async function captureMonthReport(periodKey){
   const isCurrent=periodKey==='current';
   const panel=document.querySelector(isCurrent?'.current-panel':'.previous-panel');
+  const employeeBox=document.querySelector(isCurrent?'.employee-backlog-box:first-child':'.employee-backlog-box:last-child');
   const button=panel.querySelector('.month-capture-btn');
   const oldText=button.textContent;
   const month=isCurrent?currentMonth:previousMonth;
   const year=isCurrent?currentYear:previousYear;
   button.disabled=true;button.textContent='Đang chụp...';
+  let captureGroup=null;
   try{
-    const canvas=await makeCapture(panel);
+    // Ghép danh sách nhân viên và bảng tháng; mở toàn bộ chiều rộng bảng trước khi render ảnh.
+    const employeeClone=employeeBox.cloneNode(true);
+    const panelClone=panel.cloneNode(true);
+    const panelWidth=prepareReportClone(panel,panelClone);
+    const employeeWidth=prepareReportClone(employeeBox,employeeClone);
+
+    // Hai phần được clone riêng nên fitCaptureTables() không thể tự lấy
+    // chiều rộng month-table để áp cho bảng Top 10. Đồng bộ tại đây.
+    const targetMonthTable=panelClone.querySelector('.month-table');
+    const targetEmployeeTable=employeeClone.querySelector('.employee-backlog-table');
+    const targetWidth=targetMonthTable
+      ? (targetMonthTable.getBoundingClientRect().width || parseFloat(targetMonthTable.style.width) || panelWidth)
+      : panelWidth;
+    if(targetEmployeeTable && targetWidth>0){
+      const employeeHeaders=[...targetEmployeeTable.querySelectorAll('thead th')];
+      const ratios=[0.09,0.43,0.30,0.18];
+      const columnWidths=employeeHeaders.map((_,i)=>Math.round(targetWidth*(ratios[i] || 0.18)));
+      if(columnWidths.length) columnWidths[columnWidths.length-1]+=Math.round(targetWidth)-columnWidths.reduce((a,b)=>a+b,0);
+      targetEmployeeTable.style.cssText+=';display:table;width:'+Math.round(targetWidth)+'px;min-width:'+Math.round(targetWidth)+'px;max-width:none;table-layout:fixed;border-collapse:collapse;';
+      let employeeColgroup=targetEmployeeTable.querySelector('colgroup');
+      if(!employeeColgroup){employeeColgroup=document.createElement('colgroup');targetEmployeeTable.insertBefore(employeeColgroup,targetEmployeeTable.firstChild);}
+      employeeColgroup.innerHTML=columnWidths.map(w=>'<col style="width:'+w+'px">').join('');
+      targetEmployeeTable.querySelectorAll('th,td').forEach(cell=>{
+        cell.style.whiteSpace='normal';cell.style.overflowWrap='anywhere';cell.style.verticalAlign='middle';
+      });
+    }
+
+    const combinedWidth=Math.max(panelWidth,employeeWidth,Math.ceil(targetWidth));
+    captureGroup=document.createElement('div');
+    captureGroup.className='month-capture-combined';
+    captureGroup.style.cssText=`position:fixed;left:-100000px;top:0;width:${combinedWidth}px;min-width:${combinedWidth}px;background:#fff;padding:16px;z-index:-1;overflow:visible;`;
+    employeeClone.style.cssText+=';display:block;width:'+combinedWidth+'px;min-width:'+combinedWidth+'px;max-width:none;margin:0 0 14px 0;';
+    panelClone.style.cssText+=';width:'+combinedWidth+'px;min-width:'+combinedWidth+'px;max-width:none;margin:0;';
+    captureGroup.append(employeeClone,panelClone);
+    document.body.appendChild(captureGroup);
+    const canvas=await makeCapture(captureGroup);
     await canvasToClipboardOrDownload(canvas,`BD_THC_LogTime_Thang_${month}_${year}.png`);
-  }catch(err){console.error('Chụp báo cáo tháng không thành công:',err);}
-  finally{button.disabled=false;button.textContent=oldText;}
+  }catch(err){console.error('Chụp báo cáo tháng không thành công:',err);alert('Không thể chụp ảnh báo cáo tháng. Vui lòng thử lại.');}
+  finally{if(captureGroup)captureGroup.remove();button.disabled=false;button.textContent=oldText;}
 }
 
 loadData();
