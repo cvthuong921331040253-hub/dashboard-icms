@@ -34,23 +34,23 @@
 </section><div id="quickLoading" class="quick-loading">Đang tải dữ liệu...</div><div id="status" class="status"></div><section id="list" class="list"></section><div class="pages"><button class="pagebtn" id="prevBtn">‹</button><div class="pageinfo" id="pageInfo">Trang 1/1</div><button class="pagebtn" id="nextBtn">›</button></div><div class="updated" id="updated"></div></main></div>
 <div class="modalbg" id="detailModal"><div class="modal"><div class="modalhead"><div class="modaltitle">Chi tiết cài đặt</div><button class="close" id="closeDetail">×</button></div><div id="detailContent"></div></div></div>
 <script>
-const API_URL="https://script.google.com/macros/s/AKfycbz8Qc_XTQU0tCOyAxUqlCLQvUTW7GJzQEhwrzd7u3CjfUq_hoPPMbRvteP42LesnL8c/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbz0x4Y8QjPTT__PaH7jqrKAQPSB6K4lumN_i9tpKtqhuHan1IatrvLvqdSTIwI5aJHs/exec";
 const PAGE_SIZE=20;
 let page=1,totalPages=1,search="",data=[],searchTimer=null,requestController=null,requestId=0;
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
 function field(x,...keys){for(const k of keys){if(x&&x[k]!==undefined&&x[k]!==null&&String(x[k]).trim()!=="")return x[k]}return ""}
 function installed(v){return String(v??"").trim()==="1"}
-// Chỉ hiển thị Chuẩn hóa khi thuộc một trong ba trạng thái hợp lệ.
+// Chỉ hiển thị Chuẩn hóa khi thuộc một trong bốn trạng thái hợp lệ.
 function displayChuanHoa(x){
  const raw=String(field(x,"chuanhoa","Chuẩn hóa")).trim();
  const v=raw.toLocaleLowerCase("vi");
- return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa" || v==="không chính chủ") ? raw : "";
+ return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa" || v==="không chính chủ" || v==="chưa chuẩn hóa giấy tờ") ? raw : "";
 }
-// Phân loại: ba giá trị này thuộc SC; tất cả giá trị còn lại thuộc TKM.
+// Bốn giá trị này thuộc SC; tất cả giá trị còn lại thuộc TKM.
 function serviceGroup(x){
  const v=String(field(x,"chuanhoa","Chuẩn hóa")).trim().toLocaleLowerCase("vi");
- return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa" || v==="không chính chủ") ? "SC" : "TKM";
+ return (v==="chưa chuẩn hóa" || v==="đã chuẩn hóa" || v==="không chính chủ" || v==="chưa chuẩn hóa giấy tờ") ? "SC" : "TKM";
 }
 // Chỉ xác định nhóm bằng chuanhoa; trạng thái cài đặt lấy từ cột tương ứng.
 function isScInstalled(x){return serviceGroup(x)==="SC" && installed(field(x,"caisc","Tính cài SC"))}
@@ -139,26 +139,60 @@ async function exportExcel(){
    const r=await fetch(apiUrl(p,100),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);
    const j=await r.json();if(!j.success)throw Error(j.error||"API lỗi");
    (j.data||[]).forEach(x=>rows.push({
-    ten_huyen:field(x,"ten_huyen","Huyện"),
-    ma_nhan_vien:field(x,"ma_nhan_vien","Mã nhân viên"),
-    ho_ten_nv:field(x,"ho_ten_nv","Họ tên nhân viên","Họ tên"),
-    account:field(x,"account","Account"),
-    node:field(x,"node","Node"),
-    sc_chuanhoa:displayChuanHoa(x),
-    caisc:field(x,"caisc","Tính cài SC"),
-    // Chỉ khi xuất Excel: Không chính chủ được ghi nhóm dịch vụ là SC.
-    nhom_dich_vu:serviceGroup(x),
-    caitkm:field(x,"caitkm","Tính cài TKM")
+    "Huyện":field(x,"ten_huyen","Huyện"),
+    "Mã nhân viên":field(x,"ma_nhan_vien","Mã nhân viên"),
+    "Họ tên nhân viên":field(x,"ho_ten_nv","Họ tên nhân viên","Họ tên"),
+    "Account":field(x,"account","Account"),
+    "Node":field(x,"node","Node"),
+    "Chuẩn hóa":displayChuanHoa(x),
+    // Gộp trạng thái cài SC/TKM vào một cột theo đúng nhóm dịch vụ.
+    // SC lấy caisc; TKM lấy caitkm. Giữ nguyên giá trị 1 hoặc 0 dạng text.
+    "Đã cài (1/0)":serviceGroup(x)==="SC"
+      ? field(x,"caisc","Tính cài SC")
+      : field(x,"caitkm","Tính cài TKM"),
+    "Nhóm dịch vụ":serviceGroup(x)
    }));
    pages=Math.max(Number(j.totalPages||1),1);if(j.hasNextPage===false)break;p++;
   }while(p<=pages);
   if(!rows.length){alert("Không có dữ liệu để xuất.");return}
-  const ws=XLSX.utils.json_to_sheet(rows);ws["!cols"]=[{wch:22},{wch:16},{wch:26},{wch:25},{wch:22},{wch:18},{wch:12},{wch:16},{wch:12}];
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Cai dat hien tai");
-  // Tao file Excel cu BIFF8 (.xls) de thu tuong thich tren mobile.
-  const excelData=XLSX.write(wb,{bookType:"biff8",type:"array"});
-  const excelBlob=new Blob([excelData],{type:"application/vnd.ms-excel"});
-  const fileName="Danh_sach_cai_dat.xls";
+  const ws=XLSX.utils.json_to_sheet(rows);
+  // Ép toàn bộ ô dữ liệu thành text, giữ nguyên các giá trị 1/0.
+  Object.keys(ws).forEach(k=>{
+   if(k[0]==="!")return;
+   if(ws[k] && ws[k].v!==undefined){ws[k].t="s";ws[k].v=String(ws[k].v);ws[k].z="@";}
+  });
+
+  // Định dạng hàng tiêu đề: nền xanh, chữ trắng đậm, căn giữa.
+  const headerRange=XLSX.utils.decode_range(ws["!ref"]);
+  for(let c=headerRange.s.c;c<=headerRange.e.c;c++){
+   const cellAddress=XLSX.utils.encode_cell({r:0,c});
+   if(!ws[cellAddress])continue;
+   ws[cellAddress].s={
+    fill:{patternType:"solid",fgColor:{rgb:"1F4E78"}},
+    font:{name:"Arial",sz:11,bold:true,color:{rgb:"FFFFFF"}},
+    alignment:{horizontal:"center",vertical:"center",wrapText:true},
+    border:{
+     top:{style:"thin",color:{rgb:"17365D"}},
+     bottom:{style:"thin",color:{rgb:"17365D"}},
+     left:{style:"thin",color:{rgb:"17365D"}},
+     right:{style:"thin",color:{rgb:"17365D"}}
+    }
+   };
+  }
+  ws["!cols"]=[
+   {wch:22},{wch:16},{wch:28},{wch:25},
+   {wch:22},{wch:22},{wch:16},{wch:16}
+  ];
+  ws["!rows"]=[{hpt:28}];
+  ws["!freeze"]={xSplit:0,ySplit:1,topLeftCell:"A2",activePane:"bottomLeft",state:"frozen"};
+  ws["!autofilter"]={ref:ws["!ref"]};
+
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Danh sách cài đặt");
+  // Xuất XLSX chuẩn để bảo đảm thư viện tạo được file và hỗ trợ hơn 65.535 dòng.
+  // Các trường dữ liệu được đưa vào worksheet dưới dạng chuỗi để giữ nguyên 1/0.
+  const excelData=XLSX.write(wb,{bookType:"xlsx",type:"array",cellStyles:true});
+  const excelBlob=new Blob([excelData],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const fileName="Danh_sach_cai_dat.xlsx";
   if(window.navigator && window.navigator.msSaveOrOpenBlob){
    window.navigator.msSaveOrOpenBlob(excelBlob,fileName);
   }else{
